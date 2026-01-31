@@ -1,0 +1,37 @@
+:root { --p-blue: #0d6efd; --bg: #0f172a; --card: #1e293b; }
+
+body { font-family: 'Poppins', sans-serif; background-color: var(--bg); color: white; transition: 0.3s; }
+.card { background-color: var(--card); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; }
+
+/* Template picker hover*/
+.hover-card { cursor: pointer; transition: 0.3s; border: 2px solid transparent; }
+.hover-card:hover { transform: translateY(-10px); border-color: var(--p-blue); box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+
+/*  Paper style */
+.resume-paper {
+    width: 100%; max-width: 800px; margin: auto; min-height: 1000px;
+    padding: 50px; background: white !important; color: black !important;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+}
+.resume-box { border: 1px solid #eee; padding: 18px; border-radius: 8px; background: #fafafa; margin-bottom: 15px; height: 100%; }
+.box-title { font-weight: bold; text-transform: uppercase; margin-bottom: 10px; display: inline-block; font-size: 0.85rem; }
+
+/* --- Template desi--- */
+.template-basic { font-family: 'Roboto', sans-serif; }
+.template-basic .box-title { border-bottom: 2px solid #333; color: #333; }
+
+.template-elite { font-family: 'Montserrat', sans-serif; }
+.template-elite h1 { font-family: 'Playfair Display', serif; color: #0d6efd; font-size: 3rem; }
+.template-elite .resume-box { border-left: 5px solid #0d6efd; background: #f0f7ff; }
+.template-elite .box-title { color: #0d6efd; border: none; font-weight: 800; }
+
+.template-pro { font-family: 'Montserrat', sans-serif; background: #f8f9fa !important; }
+.template-pro h1 { background: #212529; color: #ffc107; padding: 25px; clip-path: polygon(0 0, 100% 0, 95% 100%, 0% 100%); }
+.template-pro .resume-box { background: #212529; color: #efefef !important; border: none; }
+.template-pro .box-title { color: #ffc107; border-bottom: 1px solid #ffc107; }
+
+@media print {
+    .no-print, nav, .btn { display: none !important; }
+    body { background: white; }
+    .resume-paper { box-shadow: none; margin: 0; padding: 20px; width: 100%; }
+}

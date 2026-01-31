@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Maker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Playfair+Display:wght@700&family=Montserrat:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg border-bottom sticky-top no-print">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="#" onclick="location.reload()">🚀 My RESUME</a>
+            <div id="navAction"></div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <section id="authSection" class="row justify-content-center py-5">
+            <div class="col-md-4">
+                <div class="card p-4 shadow-lg text-center">
+                    <h3 id="authTitle" class="fw-bold mb-4">Login</h3>
+                    <div id="authForm"></div>
+                    <p class="mt-3 small" id="authToggleText"></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="dashboardSection" class="d-none">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold text-gradient">My Workspace</h2>
+                <button class="btn btn-primary px-4 shadow" onclick="showTemplatePicker()">+ Create New Resume</button>
+            </div>
+            <div id="resumeList" class="row g-4"></div>
+        </section>
+
+        <section id="templatePickerSection" class="d-none animate-fade">
+            <h3 class="text-center mb-4 fw-bold"> Choose Your Template</h3>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4"><div class="card h-100 hover-card p-4 text-center" onclick="selectTemplate('basic')">
+                    <i class="bi bi-file-earmark-text display-4 text-secondary"></i><h5 class="mt-2">Basic Clean</h5><p class="small opacity-75">Best for freshers</p>
+                </div></div>
+                <div class="col-md-4"><div class="card h-100 hover-card p-4 text-center border-primary" onclick="selectTemplate('elite')">
+                    <i class="bi bi-stars display-4 text-primary"></i><h5 class="mt-2">Elite Blue</h5><p class="small opacity-75">Elegant & Modern</p>
+                </div></div>
+                <div class="col-md-4"><div class="card h-100 hover-card p-4 text-center border-warning" onclick="selectTemplate('pro')">
+                    <i class="bi bi-briefcase-fill display-4 text-warning"></i><h5 class="mt-2">Pro Dark</h5><p class="small opacity-75">Tech & Creative</p>
+                </div></div>
+            </div>
+        </section>
+
+        <section id="formSection" class="d-none">
+            <div class="card p-4 shadow-lg">
+                <h4 class="mb-4 text-primary fw-bold border-bottom pb-2"> Enter Details</h4>
+                <form id="resumeForm">
+                    <div class="row g-3">
+                        <div class="col-md-6"><label class="form-label">Full Name</label><input type="text" id="resName" class="form-control" required></div>
+                        <div class="col-md-6"><label class="form-label">FatherName</label><input type="text" id="resFName" class="form-control" required></div>
+                         <div class="col-md-6"><label class="form-label">Github link</label><input type="text" id="resGithub" class="form-control" required></div>
+                        <div class="col-md-6"><label class="form-label">LinkedIn link</label><input type="text" id="resLinkedIn" class="form-control" required></div>
+                         <div class="col-md-6"><label class="form-label">Portfolio link</label><input type="text" id="resPortfolio" class="form-control" required></div>
+
+
+                        <div class="col-md-6"><label class="form-label">Contact (Email | Phone | City)</label><input type="text" id="resContact" class="form-control" required></div>
+                        <div class="col-12"><label class="form-label">Professional Summary</label><textarea id="resSummary" class="form-control" rows="3"></textarea></div>
+                        <div class="col-md-6"><label class="form-label">Work Experience</label><textarea id="resExp" class="form-control" rows="5"></textarea></div>
+                        <div class="col-md-6"><label class="form-label">Education</label><textarea id="resEdu" class="form-control" rows="5"></textarea></div>
+                        <div class="col-md-4"><label class="form-label">Skills</label><input type="text" id="resSkills" class="form-control"></div>
+                        <div class="col-md-4"><label class="form-label">Certifications</label><input type="text" id="resCert" class="form-control"></div>
+                        <div class="col-md-4"><label class="form-label">Languages</label><input type="text" id="resLang" class="form-control"></div>
+                    </div>
+                    <div class="mt-4 d-flex gap-2">
+                        <button type="submit" class="btn btn-success flex-grow-1 fw-bold py-2">Save & Preview</button>
+                        <button type="button" class="btn btn-outline-secondary px-4" onclick="showDashboard()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section id="previewSection" class="d-none pb-5">
+            <div class="text-center mb-4 no-print">
+                <button class="btn btn-secondary me-2" onclick="showDashboard()">← Back</button>
+                <button class="btn btn-info px-4 text-white" onclick="window.print()">📥 Download as PDF</button>
+            </div>
+            <div id="resumePrintArea"></div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
